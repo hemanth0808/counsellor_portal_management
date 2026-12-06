@@ -14,14 +14,16 @@
         $password=$_POST['password'];
         $id=$_POST['id'];
         if($id==14){
-        $query="select * from counsellor where id='$id' and cname='$uname' and password='$password'" ;
+        $stmt=mysqli_prepare($conn,"select * from counsellor where id=? and cname=? and password=?");
         }
         else{
             echo "You've entered wrong credentials admin,";
             echo " please enter correct credentials";
             exit();
         }
-        $result=mysqli_query($conn,$query);
+        mysqli_stmt_bind_param($stmt,"sss",$id,$uname,$password);
+        mysqli_stmt_execute($stmt);
+        $result=mysqli_stmt_get_result($stmt);
         if(mysqli_num_rows($result)==1){
                 echo "You have sucessfully logged in";
                 session_start();
