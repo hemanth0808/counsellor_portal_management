@@ -12,8 +12,10 @@
     if (isset($_POST['submit'])){
         $uname=$_POST['uname'];
         $password=$_POST['password'];
-        $query="select * from counsellor where cname='$uname' and cname!='admin' and password='$password'" ;
-        $result=mysqli_query($conn,$query);
+        $stmt=mysqli_prepare($conn,"select * from counsellor where cname=? and cname!='admin' and password=?");
+        mysqli_stmt_bind_param($stmt,"ss",$uname,$password);
+        mysqli_stmt_execute($stmt);
+        $result=mysqli_stmt_get_result($stmt);
         if(mysqli_num_rows($result)==1){
                 echo "You have sucessfully logged in";
                 session_start();
